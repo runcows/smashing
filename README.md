@@ -46,6 +46,7 @@ Everything an arrow can break and...
     </tr>
     <tr>
       <td>Ice Crystal</td>
+      <td></td>
     </tr>
   </tbody>
 </table>
