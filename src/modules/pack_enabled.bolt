@@ -1,0 +1,16 @@
+INSTALLED = "rc_smashing:installed"
+predicate_tag INSTALLED {"values":[INSTALLED]}
+predicate INSTALLED {
+  "type": "minecraft:random_chance",
+  "chance": 1
+}
+
+VERSION_NUMBER_NAMES = ["major","minor","patch"]
+VERSION_NUMBERS = ctx.version.split(`.`)
+for i, version_number in enumerate(VERSION_NUMBERS):
+  location = f"rc_smashing:{VERSION_NUMBER_NAMES[i]}"
+  context_int_provider_tag location {"values":[location]}
+  context_int_provider location {
+    "type": "minecraft:constant",
+    "value: version_number
+  }
