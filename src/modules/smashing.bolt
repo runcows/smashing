@@ -50,10 +50,7 @@ forceloaded_marker = "72756E63-6F77-73-BEC7-F04CE104D"
 int_runcows = 3132
 
 function ./init:
-    append function_tag load:load {"values":[(~/)]}
-
-    scoreboard players set rc_smashing load.status v_major
-    scoreboard players set rc_smashing_minor load.status v_minor
+    append function_tag minecraft:load {"values":[(~/)]}
 
     scoreboard objectives add rc_smashing.misc dummy
     scoreboard objectives add rc_smashing.PierceLevel dummy
