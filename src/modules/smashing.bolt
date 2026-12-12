@@ -98,23 +98,29 @@ function ./tick:
     # arrow
     as @e[type=#minecraft:arrows,tag=rc_smashing.at_speed,predicate=rc_smashing:not_moving] if function ./check_origin function ./arrow/attempt_smash:
         scoreboard players set $valid_block rc_smashing.misc 0
-        at forceloaded_marker function ./arrow/check_block with entity @s inBlockState:
-            $setblock ~ ~ ~ $(Name) strict
+        raw # note: from 26.3 the block state tag has been edited and needs to be normalized like this for use
+        data modify entity @s data.rc_smashing.block_state.id set from entity @s inBlockState
+        data modify entity @s data.rc_smashing.block_state.id set from entity @s inBlockState.id
+        at forceloaded_marker function ./arrow/check_block with entity @s data.rc_smashing.block_state:
+            $setblock ~ ~ ~ $(id) strict
             store result score $valid_block rc_smashing.misc if block ~ ~ ~ #rc_smashing:arrow_smashable
             setblock ~ ~ ~ air strict
 
         if score $valid_block rc_smashing.misc matches 0 return fail
-        at @s function ./smash_block with entity @s inBlockState
+        at @s function ./smash_block with entity @s data.rc_smashing.block_state
         if score @s rc_smashing.PierceLevel matches 1.. tag @s add rc_smashing.reapply
     # trident
     as @e[tag=rc_smashing.at_speed,predicate=rc_smashing:not_moving,type=trident] if function ./check_origin function ./trident/attempt_smash:
         scoreboard players set $valid_block rc_smashing.misc 0
-        at forceloaded_marker function ./trident/check_block with entity @s inBlockState:
-            $setblock ~ ~ ~ $(Name) strict
+        raw # note: from 26.3 the block state tag has been edited and needs to be normalized like this for use
+        data modify entity @s data.rc_smashing.block_state.id set from entity @s inBlockState
+        data modify entity @s data.rc_smashing.block_state.id set from entity @s inBlockState.id
+        at forceloaded_marker function ./trident/check_block with entity @s data.rc_smashing.block_state:
+            $setblock ~ ~ ~ $(id) strict
             store result score $valid_block rc_smashing.misc if block ~ ~ ~ #rc_smashing:trident_smashable
             setblock ~ ~ ~ air strict
 
-        if score $valid_block rc_smashing.misc matches 1 at @s function ./smash_block with entity @s inBlockState
+        if score $valid_block rc_smashing.misc matches 1 at @s function ./smash_block with entity @s data.rc_smashing.block_state
 
     # update speed tracking
     tag @e[type=#rc_smashing:smasher,tag=rc_smashing.at_speed,predicate=!rc_smashing:smashing_speed] remove rc_smashing.at_speed
@@ -126,6 +132,6 @@ function ./tick:
         data modify entity @s data.rc_smashing.prev_motion set from entity @s Motion
 
 function ./smash_block:
-    if data entity @s inBlockState.Properties{waterlogged:"true"} return run function ./smash_waterlogged_block with entity @s inBlockState:
-        $fill ~-0.07 ~-0.07 ~-0.07 ~0.07 ~0.07 ~0.07 water replace $(Name)[waterlogged=true] destroy
-    $fill ~-0.07 ~-0.07 ~-0.07 ~0.07 ~0.07 ~0.07 air replace $(Name) destroy
+    if data entity @s inBlockState.properties{waterlogged:"true"} return run function ./smash_waterlogged_block with entity @s data.rc_smashing.block_state:
+        $fill ~-0.07 ~-0.07 ~-0.07 ~0.07 ~0.07 ~0.07 water replace $(id)[waterlogged=true] destroy
+    $fill ~-0.07 ~-0.07 ~-0.07 ~0.07 ~0.07 ~0.07 air replace $(id) destroy
