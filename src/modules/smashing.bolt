@@ -1,7 +1,5 @@
 from typing import Any
 
-v_major, v_minor, v_patch = ctx.project_version.split(".")
-
 def speed_predicate(name: str, speed: Any):
     predicate ("rc_smashing:" + name) {
         "type": "minecraft:entity_properties",
