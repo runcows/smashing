@@ -3,7 +3,7 @@ name: Smashing
 author: runcows
 description: Arrows and Tridents can break more blocks!
 
-version: 1.4.3
+version: 2.0.0
 
 output: out
 
@@ -28,8 +28,9 @@ pipeline:
   - plugins.output
 
 meta:
+  # Versions should be listed in order
   supported_versions: [
-    "26.3"
+    "26.4"
   ]
   copy_files:
     data_pack:
@@ -65,6 +66,7 @@ meta:
       "minecraft:bamboo",
       "minecraft:cocoa",
       "minecraft:dried_ghast",
+      "minecraft:ice_crystal",
       "minecraft:large_amethyst_bud",
       "minecraft:medium_amethyst_bud",
       "minecraft:small_amethyst_bud"

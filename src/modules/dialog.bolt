@@ -164,7 +164,12 @@ dialog ./about {
           "sprite": "item/amethyst_shard",
           "atlas": "items"
         },
-        " Amethyst Clusters & Buds"
+        " Amethyst Clusters & Buds\n",
+        {
+          "sprite": "item/ice_crystal",
+          "atlas": "items"
+        },
+        " Ice Crystal"
       ],
       "width": 300
     }

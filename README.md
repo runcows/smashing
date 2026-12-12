@@ -44,6 +44,10 @@ Everything an arrow can break and...
       <td>Dried Ghast</td>
       <td>Amethyst Clusters & Buds</td>
     </tr>
+    <tr>
+      <td>Ice Crystal</td>
+      <td></td>
+    </tr>
   </tbody>
 </table>
 

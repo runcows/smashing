@@ -34,8 +34,13 @@ def beet_default(ctx: Context):
     
     # minify json for release pack
     ctx.require(format_json(indent=None, separators=(",", ":"), final_newline=False))
-    
-    zip_name = f"{ctx.minecraft_version}_{ctx.project_name}_v{ctx.project_version}"
+
+    versions = ""
+    if len(ctx.meta["supported_versions"]) > 1:
+        versions = f"{ctx.meta['supported_versions'][0]}-{ctx.meta['supported_versions'][-1]}"
+    else:
+        versions = ctx.meta["supported_versions"][0]
+    zip_name = f"{versions}_{ctx.project_name}_v{ctx.project_version}"
     ctx.data.save(
         path = Path("out") / zip_name,
         zipped=True,
