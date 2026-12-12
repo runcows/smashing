@@ -28,6 +28,7 @@ pipeline:
   - plugins.output
 
 meta:
+  # Versions should be listed in order
   supported_versions: [
     "26.4"
   ]
