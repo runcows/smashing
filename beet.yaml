@@ -3,7 +3,7 @@ name: Smashing
 author: runcows
 description: Arrows and Tridents can break more blocks!
 
-version: 2.0.0
+version: 2.0.1
 
 output: out
 
@@ -30,7 +30,8 @@ pipeline:
 meta:
   # Versions should be listed in order
   supported_versions: [
-    "26.4"
+    "26.4",
+    "26.4.1"
   ]
   copy_files:
     data_pack:
